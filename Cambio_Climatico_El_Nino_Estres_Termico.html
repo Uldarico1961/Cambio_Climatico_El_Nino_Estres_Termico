@@ -1,0 +1,632 @@
+<html lang="es"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambio Climático, El Niño y Estrés Térmico en Colombia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .btn-action {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-action:hover {
+            background: white;
+            color: #2c3e50;
+        }
+
+        .level-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            padding: 30px 20px;
+            background: #f8f9fa;
+        }
+
+        .level-btn {
+            padding: 20px;
+            border: 3px solid #ddd;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 600;
+            font-size: 16px;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .level-btn:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .level-btn.active {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .level-btn .icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .content-area {
+            padding: 30px 20px;
+            min-height: 400px;
+        }
+
+        .content-area.hidden {
+            display: none;
+        }
+
+        .topic-item {
+            margin-bottom: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #f9f9f9;
+        }
+
+        .topic-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .topic-header:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        .topic-toggle {
+            font-size: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .topic-toggle.open {
+            transform: rotate(180deg);
+        }
+
+        .topic-content {
+            padding: 20px;
+            display: none;
+            background: white;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .topic-content.open {
+            display: block;
+        }
+
+        .topic-content p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .topic-content strong {
+            color: #2c3e50;
+        }
+
+        .topic-content ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .topic-content li {
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #e0e0e0;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+        }
+
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .level-selector {
+                grid-template-columns: 1fr;
+                padding: 20px 15px;
+            }
+
+            .content-area {
+                padding: 20px 15px;
+            }
+
+            .topic-header {
+                font-size: 14px;
+                padding: 12px 15px;
+            }
+
+            .topic-content {
+                padding: 15px;
+                font-size: 14px;
+            }
+
+            .button-group {
+                gap: 8px;
+            }
+
+            .btn-action {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .header {
+                padding: 20px 15px;
+            }
+
+            .header h1 {
+                font-size: 18px;
+            }
+
+            .header p {
+                font-size: 12px;
+            }
+
+            .level-btn {
+                padding: 15px;
+                font-size: 14px;
+                min-height: 80px;
+            }
+
+            .level-btn .icon {
+                font-size: 28px;
+            }
+
+            .topic-header {
+                font-size: 13px;
+            }
+
+            .topic-content {
+                font-size: 13px;
+            }
+        }
+
+        .info-box {
+            background: #e8f4f8;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+
+        .info-box strong {
+            color: #667eea;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌍 Cambio Climático, El Niño y Estrés Térmico</h1>
+            <p>Guía educativa para la Amazonia y Orinoquia colombiana</p>
+            <div class="button-group">
+                <button class="btn-action" onclick="descargarHTML()">📥 Descargar</button>
+                <button class="btn-action" onclick="compartir()">📤 Compartir</button>
+                <button class="btn-action" onclick="imprimir()">🖨️ Imprimir</button>
+            </div>
+        </div>
+
+        <div class="level-selector">
+            <button class="level-btn" onclick="seleccionarNivel('basico')">
+                <div class="icon">👨‍🌾</div>
+                <div>Nivel Básico</div>
+                <div style="font-size: 12px; margin-top: 5px; opacity: 0.9;">Familias Rurales</div>
+            </button>
+            <button class="level-btn" onclick="seleccionarNivel('intermedio')">
+                <div class="icon">👔</div>
+                <div>Nivel Intermedio</div>
+                <div style="font-size: 12px; margin-top: 5px; opacity: 0.9;">Líderes Comunitarios</div>
+            </button>
+            <button class="level-btn active" onclick="seleccionarNivel('superior')">
+                <div class="icon">🔬</div>
+                <div>Nivel Superior</div>
+                <div style="font-size: 12px; margin-top: 5px; opacity: 0.9;">Técnicos Especializados</div>
+            </button>
+        </div>
+
+        <!-- NIVEL BÁSICO -->
+        <div id="nivel-basico" class="content-area hidden">
+            <h2 style="margin-bottom: 20px; color: #2c3e50;">📚 Nivel Básico para Familias Rurales</h2>
+
+            <!-- Tema 1: Cambio Climático -->
+            <div class="topic-item">
+                <div class="topic-header" onclick="toggleTopic(this)">
+                    <span>1. Cambio Climático</span>
+                    <span class="topic-toggle">▼</span>
+                </div>
+                <div class="topic-content">
+                    <p><strong>¿Qué es?</strong> El cambio climático es un calentamiento del planeta causado por la contaminación que producimos, como el humo de carros y fábricas. Esto hace que el clima cambie, con más calor, sequías o lluvias muy fuertes.</p>
+                    <p><strong>¿Cómo nos afecta?</strong> En Colombia, especialmente en la Amazonia y Orinoquia, el clima se vuelve más caliente y las lluvias cambian. Esto daña los cultivos, afecta a los animales y hace que sea más difícil para las familias rurales vivir de la tierra. Por ejemplo, los glaciares se derriten y hay más incendios en los llanos.</p>
+                    <p><strong>¿Qué podemos hacer?</strong> Es importante cuidar los bosques, no quemar basura y usar menos cosas que contaminen. También debemos aprender a adaptarnos a los nuevos climas para proteger nuestras cosechas y animales.</p>
+                </div>
+            </div>
+
+            <!-- Tema 2: El Niño -->
+            <div class="topic-item">
+                <div class="topic-header" onclick="toggleTopic(this)">
+                    <span>2. El Niño</span>
+                    <span class="topic-toggle">▼</span>
+                </div>
+                <div class="topic-content">
+                    <p><strong>¿Qué es?</strong> El Niño es un fenómeno natural que ocurre cada cierto tiempo y hace que el agua del mar en el Océano Pacífico se caliente más de lo normal. Cuando esto pasa, el clima en muchas partes del mundo cambia. En Colombia, especialmente en la Amazonia y Orinoquia, El Niño trae menos lluvias y mucho más calor, lo que causa sequías.</p>
+                    <p><strong>¿Cómo nos afecta?</strong> El Niño hace que el problema del cambio climático sea aún peor. Al haber menos lluvia y más calor, los cultivos sufren mucho, los animales se enferman o mueren por falta de agua y alimento, y los ríos pueden secarse. Esto afecta directamente la comida y el dinero de las familias rurales.</p>
+                    <p><strong>¿Qué podemos hacer?</strong> Es importante estar preparados para El Niño. Podemos guardar agua, buscar cultivos que aguanten más la sequía y proteger a nuestros animales. También es bueno estar atentos a los avisos del clima para saber cuándo viene El Niño y cómo prepararnos mejor.</p>
+                </div>
+            </div>
+
+            <!-- Tema 3: Estrés Térmico -->
+            <div class="topic-item">
+                <div class="topic-header" onclick="toggleTopic(this)">
+                    <span>3. Estrés Térmico</span>
+                    <span class="topic-toggle">▼</span>
+                </div>
+                <div class="topic-content">
+                    <p><strong>¿Qué es?</strong> El estrés térmico es como cuando las plantas, los animales o las personas sufren mucho por el calor extremo. Si la temperatura es muy alta por mucho tiempo, más de lo que pueden soportar, les causa daño y no pueden funcionar bien.</p>
+                    <p><strong>¿Cómo nos afecta?</strong> En nuestros cultivos, el calor excesivo hace que las plantas se sequen, no den frutos o se mueran. En los animales, el estrés térmico puede hacer que produzcan menos leche, que no se reproduzcan o incluso que mueran. Esto es un problema grave para nuestra comida y nuestro sustento.</p>
+                    <p><strong>¿Qué podemos hacer?</strong> Podemos buscar maneras de dar sombra a los cultivos y animales, asegurar que tengan suficiente agua y, si es posible, elegir variedades de plantas y razas de animales que aguanten mejor el calor. Estar atentos a las horas de más calor y proteger a nuestras familias también es importante.</p>
+                </div>
+            </div>
+
+            <!-- Tema 4: Pérdida de Cosechas -->
+            <div class="topic-item">
+                <div class="topic-header" onclick="toggleTopic(this)">
+                    <span>4. Pérdida de Cosechas</span>
+                    <span class="topic-toggle">▼</span>
+                </div>
+                <div class="topic-content">
+                    <p><strong>¿Qué es?</strong> La pérdida de cosechas ocurre cuando el calor extremo, la falta de agua (sequía) o las plagas causadas por el clima dañan nuestros cultivos y no podemos recoger lo que sembramos. Esto significa menos comida y menos ingresos para las familias.</p>
+                    <p><strong>¿Cómo nos afecta?</strong> Cuando se pierden las cosechas, las familias rurales tienen menos alimentos para comer y vender. Esto puede llevar a problemas económicos, endeudamiento y la necesidad de buscar otras formas de sustento, a veces deforestando más tierra para nuevos cultivos, lo que empeora el problema del cambio climático.</p>
+                    <p><strong>¿Qué podemos hacer?</strong> Para evitar la pérdida de cosechas, podemos usar semillas que aguanten mejor el calor y la sequía, mejorar la forma en que regamos los cultivos, y sembrar árboles que den sombra. También es importante estar informados sobre el clima para tomar decisiones a tiempo.</p>
+                </div>
+            </div>
+
+            <!-- Tema 5: Aumento de la Pobreza Rural -->
+            <div class="topic-item">
+                <div class="topic-header" onclick="toggleTopic(this)">
+                    <span>5. Aumento de la Pobreza Rural</span>
+                    <span class="topic-toggle">▼</span>
+                </div>
+                <div class="topic-content">
+                    <p><strong>¿Qué es?</strong> El aumento de la pobreza rural significa que las familias del campo tienen cada vez menos recursos para vivir dignamente. Esto sucede cuando pierden sus cosechas, sus animales o no pueden vender sus productos debido a los problemas del clima.</p>
+                    <p><strong>¿Cómo nos afecta?</strong> La pobreza rural nos obliga a tomar decisiones difíciles, como deforestar más para buscar nuevas tierras de cultivo, lo que a su vez empeora el cambio climático. También nos impide invertir en mejoras para nuestras fincas, dejándonos más vulnerables a futuros eventos climáticos extremos.</p>
+                    <p><strong>¿Qué podemos hacer?</strong> Es fundamental buscar apoyo para capacitarnos en nuevas formas de cultivar y criar animales que sean más resistentes al clima. También es importante que las comunidades se organicen para pedir ayuda y soluciones a las autoridades, como seguros para las cosechas o sistemas de alerta temprana.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- NIVEL INTERMEDIO -->
+        <div id="nivel-intermedio" class="content-area hidden">
+            <h2 style="margin-bottom: 20px; color: #2c3e50;">📊 Nivel Intermedio para Líderes Comunitarios</h2>
+
+            <!-- Tema 1: Cambio Climático -->
+            <div class="topic-item">
+                <div class="topic-header" onclick="toggleTopic(this)">
+                    <span>1. Cambio Climático</span>
+                    <span class="topic-toggle">▼</span>
+                </div>
+                <div class="topic-content">
+                    <p><strong>Contexto y Proyecciones:</strong> El cambio climático, impulsado por la acumulación de gases de efecto invernadero, ha elevado la temperatura global en 1.1 °C desde la era preindustrial. Las proyecciones indican aumentos de 1.5 °C a 4 °C para finales de siglo, con impactos desproporcionadamente graves en los trópicos, donde ya se operan cerca de los límites fisiológicos de muchas especies cultivadas.</p>
+                    <p><strong>Impacto en Colombia:</strong> Colombia es altamente vulnerable debido a su posición ecuatorial, topografía diversa y dependencia económica rural. El IDEAM proyecta aumentos de temperatura de 1.6 a 2.4 °C para mediados de siglo, afectando severamente la Amazonia y Orinoquia. Los impactos incluyen el retroceso de glaciares, eventos hidrometeorológicos extremos, alteración de patrones fenológicos, expansión de zonas áridas e intensificación de incendios forestales.</p>
+                    <p><strong>Implicaciones para Líderes:</strong> Es crucial que los líderes comprendan la urgencia de la situación y promuevan políticas de adaptación y mitigación. La deforestación cero y la implementación de sistemas de alerta temprana son medidas de alto impacto y bajo costo. Es fundamental traducir la evidencia científica en políticas públicas efectivas y monitoreadas para proteger los sistemas productivos y las comunidades rurales.</p>
+                </div>
+            </div>
+
+            <!-- Tema 2: El Niño -->
+            <div class="topic-item">
+                <div class="topic-header" onclick="toggleTopic(this)">
+                    <span>2. El Niño</span>
+                    <span class="topic-toggle">▼</span>
+                </div>
+                <div class="topic-content">
+                    <p><strong>Mecanismos y Amplificación:</strong> El Niño-Oscilación del Sur (ENSO) es el principal modulador de la variabilidad climática interanual. En Colombia, los eventos El Niño se caracterizan por una reducción del 30-50% en las precipitaciones y un aumento de 1.5-3.5 °C en las temperaturas, lo que genera sequías prolongadas. La investigación climática reciente indica que el cambio climático está intensificando el ENSO, duplicando la frecuencia de eventos extremos en el siglo XXI.</p>
+                    <p><strong>Impacto y Lecciones:</strong> La combinación de calor y sequía durante El Niño crea un estrés sinérgico que supera la capacidad fisiológica de las plantas, afectando gravemente los cultivos. El evento El Niño 2023-2024 causó temperaturas superiores a 41 °C en Caquetá, mínimos históricos en ríos amazónicos, afectación de 200.000 hectáreas de cultivos, una caída del 72% en la producción de cacao y la pérdida de 45.000 bovinos en la Orinoquia. El pronóstico del Superniño 2026-2027, con una intensidad proyectada 20-40% superior, exige una preparación anticipada.</p>
+                    <p><strong>Implicaciones para Líderes:</strong> Los líderes deben impulsar la implementación de medidas de adaptación a escala comunitaria e institucional. La anticipación y la planificación son clave para reducir las pérdidas. Es fundamental fortalecer los sistemas de monitoreo y alerta temprana, así como promover prácticas agrícolas y ganaderas resilientes que consideren la intensificación de los eventos El Niño.</p>
+                </div>
+            </div>
+
+            <!-- Tema 3: Estrés Térmico -->
+            <div class="topic-item">
+                <div class="topic-header" onclick="toggleTopic(this)">
+                    <span>3. Estrés Térmico</span>
+                    <span class="topic-toggle">▼</span>
+                </div>
+                <div class="topic-content">
+                    <p><strong>Definición y Mecanismos:</strong> El estrés térmico se refiere a las alteraciones fisiológicas, bioquímicas y moleculares que experimenta un organismo cuando la temperatura ambiental excede su zona de termoneutralidad por un período prolongado, causando daño funcional. El cambio climático y el ENSO están transformando el estrés térmico transitorio en crónico, con efectos en cascada en las plantas, como el cierre estomático, inhibición del fotosistema II, desnaturalización de enzimas y muerte celular.</p>
+                    <p><strong>Impacto en Cultivos y Ganadería:</strong> Cultivos tropicales como el cacao, café, caucho y palma africana, que ya operan cerca de sus umbrales críticos, son altamente vulnerables. Un incremento de 3-4 °C durante un Superniño puede causar el colapso productivo. El cacao es especialmente sensible debido a su polinizador (jején) y al 'cherelle wilt'. El café arábica sufre 'blast floral' y se proyecta que el 50% de sus tierras aptas perderán su aptitud climática para 2050. La ganadería bovina en la Orinoquia enfrenta estrés severo con ITH &gt;84, lo que reduce la producción de leche y aumenta la mortalidad. La piscicultura también sufre mortandades masivas por el calentamiento del agua.</p>
+                    <p><strong>Implicaciones para Líderes:</strong> Es fundamental integrar el estrés térmico como una variable clave en la planificación agropecuaria. Los líderes deben promover la investigación y el desarrollo de variedades tolerantes al calor, sistemas silvopastoriles, y la implementación de tecnologías que mitiguen los efectos del calor extremo en los sistemas productivos. La inversión en adaptación y la difusión de conocimientos técnicos son esenciales para la resiliencia de las comunidades rurales.</p>
+                </div>
+            </div>
+
+            <!-- Tema 4: Pérdida de Cosechas -->
+            <div class="topic-item">
+                <div class="topic-header" onclick="toggleTopic(this)">
+                    <span>4. Pérdida de Cosechas</span>
+                    <span class="topic-toggle">▼</span>
+                </div>
+                <div class="topic-content">
+                    <p><strong>Cuantificación y Causas:</strong> La pérdida de cosechas es una consecuencia directa y cuantificable del estrés térmico en los sistemas productivos. Estudios como los de Lobell et al. (2011) y Zhao et al. (2017) demuestran que el calentamiento global ya ha reducido la producción de cultivos clave como el maíz y el trigo, y que cada grado de temperatura por encima del óptimo reduce el rendimiento de manera lineal. En los trópicos, donde las temperaturas base están cerca de los umbrales críticos, las pérdidas son aún más significativas.</p>
+                    <p><strong>Ciclos de Retroalimentación Negativa:</strong> La pérdida de cosechas desencadena ciclos viciosos. La pobreza resultante lleva a la deforestación para nuevos cultivos, lo que a su vez calienta el microclima local e intensifica las sequías, destruyendo nuevas cosechas y perpetuando la pobreza. El empobrecimiento impide la inversión en conservación de suelos y sistemas de riego, aumentando la vulnerabilidad. Además, el estrés térmico suprime el sistema inmune de las plantas, facilitando la proliferación de plagas y enfermedades que agravan las pérdidas.</p>
+                    <p><strong>Implicaciones para Líderes:</strong> Los líderes deben implementar estrategias para romper estos ciclos. Esto incluye promover seguros agropecuarios accesibles, sistemas de alerta temprana, y la adopción de prácticas agrícolas resilientes. Es crucial fomentar la inversión en investigación y desarrollo de variedades tolerantes al calor y la sequía, así como en sistemas de manejo integrado de plagas y enfermedades adaptados a las nuevas condiciones climáticas.</p>
+                </div>
+            </div>
+
+            <!-- Tema 5: Aumento de la Pobreza Rural -->
+            <div class="topic-item">
+                <div class="topic-header" onclick="toggleTopic(this)">
+                    <span>5. Aumento de la Pobreza Rural</span>
+                    <span class="topic-toggle">▼</span>
+                </div>
+                <div class="topic-content">
+                    <p><strong>Ciclos de Empobrecimiento y Degradación:</strong> La pérdida de cosechas y la degradación ambiental impulsan un ciclo de empobrecimiento en las comunidades rurales. Las familias, al perder sus medios de subsistencia, se ven obligadas a deforestar nuevas áreas para la agricultura, lo que a su vez intensifica el calentamiento local y las sequías, destruyendo nuevas cosechas y perpetuando la pobreza. Este empobrecimiento impide la inversión en prácticas sostenibles como la conservación de suelos, la siembra de árboles de sombra o sistemas de riego, aumentando la vulnerabilidad ante futuros eventos climáticos extremos.</p>
+                    <p><strong>Vulnerabilidad Diferencial y Convergencia de Crisis:</strong> La vulnerabilidad a la pobreza rural se agrava por la susceptibilidad diferencial de los sistemas productivos al cambio climático y El Niño. Cultivos como el cacao, café, caucho, palma africana, ganadería y piscicultura presentan pérdidas máximas significativas y largos tiempos de recuperación. La convergencia de la tendencia de calentamiento a largo plazo, episodios ENSO intensos, sistemas productivos debilitados, ecosistemas degradados y márgenes económicos reducidos, como se proyecta para el Superniño 2026-2027, crea condiciones para desastres agrícolas sin precedentes.</p>
+                    <p><strong>Implicaciones para Líderes:</strong> Los líderes deben abordar la pobreza rural desde una perspectiva integral, reconociendo su interconexión con el cambio climático y la degradación ambiental. Es fundamental romper los ciclos de empobrecimiento-degradación mediante políticas que promuevan la inversión en resiliencia, la diversificación productiva, el acceso a seguros agropecuarios y la asistencia técnica. La anticipación y la acción comunitaria son clave para reducir las pérdidas y construir un futuro más sostenible para las familias rurales.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- NIVEL SUPERIOR -->
+        <div id="nivel-superior" class="content-area">
+            <h2 style="margin-bottom: 20px; color: #2c3e50;">🔬 Nivel Superior para Técnicos Especializados</h2>
+
+            <!-- Tema 1: Cambio Climático -->
+            <div class="topic-item">
+                <div class="topic-header" onclick="toggleTopic(this)">
+                    <span>1. Cambio Climático</span>
+                    <span class="topic-toggle">▼</span>
+                </div>
+                <div class="topic-content">
+                    <p><strong>Fundamentos Científicos y Proyecciones:</strong> El cambio climático antropogénico es resultado de la acumulación de GEI (CO₂, CH₄, N₂O) por quema de combustibles fósiles, deforestación y actividades agropecuarias. El IPCC AR6 (2021) reporta un aumento de 1.1 °C en la temperatura media global, con proyecciones de superar 1.5 °C entre 2030-2040 bajo escenarios de emisiones moderadas (SSP2-4.5), y alcanzar 3-4 °C a finales de siglo bajo escenarios de altas emisiones (SSP5-8.5). Estos incrementos son desproporcionadamente graves en los trópicos, donde los sistemas biológicos operan cerca de sus límites fisiológicos.</p>
+                    <p><strong>Impacto en Colombia y Vulnerabilidad:</strong> Colombia es altamente vulnerable debido a su posición ecuatorial, topografía y dependencia de condiciones climáticas estables. El IDEAM (2015) proyecta aumentos de 1.6 a 2.4 °C para mediados de siglo, afectando principalmente la Amazonia y Orinoquia. Los impactos incluyen retroceso glaciar, eventos hidrometeorológicos extremos, alteración fenológica, expansión de zonas áridas e intensificación de incendios forestales. La deforestación amazónica (más de 1.4 millones de hectáreas entre 2001-2023) agrava el calentamiento global y local, llevando a este bioma hacia un punto de inflexión o 'tipping point' (Lovejoy y Nobre, 2018), con riesgo de savanización si la deforestación supera el 20-25%.</p>
+                    <p><strong>Temas Críticos y Planificación:</strong> La deforestación es el acelerador más crítico del colapso, calentando el microclima local entre 4-8 °C y reduciendo la humedad. Detenerla es la medida de adaptación de mayor impacto y menor costo. La ausencia de sistemas de alerta temprana locales, la inaccesibilidad de seguros agropecuarios masivos y la desconexión entre ciencia y política pública son nudos críticos. La invisibilidad del estrés térmico en la planificación agropecuaria garantiza proyectos sub-óptimos y vulnerables. Es imperativo integrar el estrés térmico como variable clave en la planificación, investigación y desarrollo de estrategias de adaptación.</p>
+                </div>
+            </div>
+
+            <!-- Tema 2: El Niño -->
+            <div class="topic-item">
+                <div class="topic-header" onclick="toggleTopic(this)">
+                    <span>2. El Niño</span>
+                    <span class="topic-toggle">▼</span>
+                </div>
+                <div class="topic-content">
+                    <p><strong>Mecanismos y Proyecciones del ENSO:</strong> El Niño-Oscilación del Sur (ENSO) es el principal modo de variabilidad climática interanual, caracterizado por anomalías en la temperatura superficial del Pacífico tropical. En Colombia, los eventos El Niño se correlacionan con reducciones del 30-50% en la precipitación y aumentos de 1.5-3.5 °C en la temperatura media, generando sequías prolongadas. Investigaciones recientes (Cai et al., 2021) proyectan una duplicación en la frecuencia de eventos El Niño extremos en el siglo XXI debido al cambio climático, con impactos económicos globales 3-6 veces mayores bajo escenarios de +3 °C (Cai et al., 2023). El pronóstico del Superniño 2026-2027, con una intensidad proyectada superior a 2.5 en el índice ONI, representa un evento crítico sin precedentes para la agricultura colombiana.</p>
+                    <p><strong>Impacto en Sistemas Productivos y Lecciones Aprendidas:</strong> La sinergia de calor y sequía durante El Niño induce un estrés hídrico y térmico severo que excede la capacidad fisiológica de las plantas, provocando el cierre estomático, colapso del transporte de carbohidratos y pérdida de capacidad reproductiva. El evento El Niño 2023-2024 evidenció temperaturas extremas (&gt;41 °C en Caquetá), mínimos históricos en ríos amazónicos, afectación de 200.000 hectáreas de cultivos, una reducción del 72% en la producción de cacao y la pérdida de 45.000 bovinos en la Orinoquia. La piscicultura también sufrió mortandades masivas por el calentamiento del agua a 36-38 °C.</p>
+                    <p><strong>Estrategias de Adaptación y Mitigación:</strong> La anticipación y la planificación son fundamentales para mitigar los impactos del ENSO. Se requiere fortalecer los sistemas de monitoreo y pronóstico climático a escala local, desarrollar e implementar seguros agropecuarios accesibles, y promover la investigación en variedades de cultivos y razas de animales tolerantes al estrés. La implementación de sistemas silvopastoriles, la gestión eficiente del agua y la integración de la ciencia climática en la política pública son esenciales para construir resiliencia en el sector rural-ambiental.</p>
+                </div>
+            </div>
+
+            <!-- Tema 3: Estrés Térmico -->
+            <div class="topic-item">
+                <div class="topic-header" onclick="toggleTopic(this)">
+                    <span>3. Estrés Térmico</span>
+                    <span class="topic-toggle">▼</span>
+                </div>
+                <div class="topic-content">
+                    <p><strong>Definición y Mecanismos Fisiológicos:</strong> El estrés térmico se define como las perturbaciones fisiológicas, bioquímicas y moleculares que ocurren cuando la temperatura ambiental excede la zona de termoneutralidad de un organismo, causando daño funcional (Wahid et al., 2007). La distinción entre estrés transitorio y crónico es crucial, siendo este último el que acumula daños irreversibles, exacerbado por el cambio climático y el ENSO. Los mecanismos moleculares del daño por calor en plantas incluyen cierre estomático (+2-4 °C), inhibición del fotosistema II (+5-8 °C), desnaturalización de enzimas (+8-12 °C), fluidez excesiva de membranas (+10-15 °C) y muerte celular por desnaturalización proteica masiva (&gt;15 °C). En cultivos tropicales, un incremento de 3-4 °C puede inducir el colapso productivo.</p>
+                    <p><strong>Vulnerabilidad de Sistemas Productivos Clave:</strong></p>
+                    <ul>
+                        <li><strong>Cacao (Theobroma cacao L.):</strong> Óptimo 22-28 °C, daño &gt;32 °C, colapso reproductivo &gt;35 °C. Alta vulnerabilidad por fragilidad del polinizador (Forcipomyia spp. no vuela &gt;34 °C) y el mecanismo de 'cherelle wilt'. Proyecciones (Läderach et al., 2013) indican reducciones del 40-70% en rendimiento con 2-3 °C de calentamiento.</li>
+                        <li><strong>Café (Coffea arabica y C. canephora):</strong> Óptimo arábica 18-24 °C, daño &gt;28 °C. El 'blast floral' puede destruir hasta el 73% de una floración con 3 días a &gt;34 °C (DaMatta et al., 2019). Para 2050, el 50% de las tierras aptas para café arábica podrían perder su aptitud climática (Bunn et al., 2015).</li>
+                        <li><strong>Caucho (Hevea brasiliensis):</strong> Óptimo 25-28 °C. Sequías extremas por El Niño causan defoliación prematura que reduce la producción de látex entre el 40 y el 65%. Los vasos laticíferos tardan 3-6 meses en recuperarse, lo que significa que el Superniño de 2026-2027 afectará la producción de caucho hasta bien entrado 2028.</li>
+                        <li><strong>Palma Africana (Elaeis guineensis):</strong> El impacto más traicionero porque la determinación sexual de las inflorescencias ocurre 24-36 meses antes de la cosecha. El estrés térmico del Superniño 2026-2027 se verá reflejado en las cosechas de 2028-2029, largo tiempo después de que el evento climático haya pasado. Rival y Levang (2014) calcularon una reducción del 10-12% en el rendimiento de aceite por cada grado de temperatura sobre el óptimo.</li>
+                        <li><strong>Ganadería Bovina:</strong> El Índice de Temperatura-Humedad (ITH) es la herramienta de medición del estrés bovino. Un ITH &gt;72 (equivalente a ~27 °C con 80% de humedad) marca el inicio del estrés; &gt;84 indica estrés severo con reducción del 25-45% en producción de leche; &gt;90 es emergencia con riesgo de muerte. En la Orinoquia durante el El Niño, el ITH alcanza regularmente valores de 83-87 en las horas centrales del día, llevando a los bovinos bien más allá de su umbral de confort.</li>
+                        <li><strong>Piscicultura:</strong> Los peces son ectotérmicos —su temperatura corporal iguala la del agua. El calentamiento del agua actúa sobre dos variables simultáneamente: aumenta el metabolismo (más demanda de oxígeno) y reduce la solubilidad del O₂ en el agua (menos oferta). Esta paradoja metabólica causa asfixia masiva cuando la temperatura supera 35-36 °C. Durante la mega-sequía 2023-2024, más de 130 toneladas de peces murieron en los ríos amazónicos y los estanques de piscicultura perdieron entre el 65 y el 80% de su producción.</li>
+                    </ul>
+                    <p><strong>Implicaciones para Técnicos:</strong> Es fundamental la investigación y desarrollo de variedades y razas tolerantes al calor, la implementación de sistemas de monitoreo microclimático, el diseño de sistemas agroforestales y silvopastoriles para la regulación térmica, y la optimización de la gestión hídrica. La integración de modelos predictivos de estrés térmico en la planificación agropecuaria es esencial para la resiliencia y sostenibilidad de los sistemas productivos.</p>
+                </div>
+            </div>
+
+            <!-- Tema 4: Pérdida de Cosechas -->
+            <div class="topic-item">
+                <div class="topic-header" onclick="toggleTopic(this)">
+                    <span>4. Pérdida de Cosechas</span>
+                    <span class="topic-toggle">▼</span>
+                </div>
+                <div class="topic-content">
+                    <p><strong>Cuantificación y Causas:</strong> La pérdida de cosechas es una consecuencia directa y cuantificable del estrés térmico en los sistemas productivos. Estudios como los de Lobell et al. (2011) y Zhao et al. (2017) demuestran que el calentamiento global ya ha reducido la producción de cultivos clave como el maíz y el trigo, y que cada grado de temperatura por encima del óptimo reduce el rendimiento de manera lineal. En los trópicos, donde las temperaturas base están cerca de los umbrales críticos, las pérdidas son aún más significativas.</p>
+                    <p><strong>Ciclos de Retroalimentación Negativa:</strong> La pérdida de cosechas desencadena ciclos viciosos. La pobreza resultante lleva a la deforestación para nuevos cultivos, lo que a su vez calienta el microclima local e intensifica las sequías, destruyendo nuevas cosechas y perpetuando la pobreza. El empobrecimiento impide la inversión en conservación de suelos y sistemas de riego, aumentando la vulnerabilidad. Además, el estrés térmico suprime el sistema inmune de las plantas, facilitando la proliferación de plagas y enfermedades que agravan las pérdidas.</p>
+                    <p><strong>Implicaciones para Técnicos:</strong> Los técnicos deben implementar estrategias para romper estos ciclos. Esto incluye promover seguros agropecuarios accesibles, sistemas de alerta temprana, y la adopción de prácticas agrícolas resilientes. Es crucial fomentar la inversión en investigación y desarrollo de variedades tolerantes al calor y la sequía, así como en sistemas de manejo integrado de plagas y enfermedades adaptados a las nuevas condiciones climáticas.</p>
+                </div>
+            </div>
+
+            <!-- Tema 5: Aumento de la Pobreza Rural -->
+            <div class="topic-item">
+                <div class="topic-header" onclick="toggleTopic(this)">
+                    <span>5. Aumento de la Pobreza Rural</span>
+                    <span class="topic-toggle">▼</span>
+                </div>
+                <div class="topic-content">
+                    <p><strong>Ciclos de Empobrecimiento y Degradación:</strong> La pérdida de cosechas y la degradación ambiental impulsan un ciclo de empobrecimiento en las comunidades rurales. Las familias, al perder sus medios de subsistencia, se ven obligadas a deforestar nuevas áreas para la agricultura, lo que a su vez intensifica el calentamiento local y las sequías, destruyendo nuevas cosechas y perpetuando la pobreza. Este empobrecimiento impide la inversión en prácticas sostenibles como la conservación de suelos, la siembra de árboles de sombra o sistemas de riego, aumentando la vulnerabilidad ante futuros eventos climáticos extremos.</p>
+                    <p><strong>Vulnerabilidad Diferencial y Convergencia de Crisis:</strong> La vulnerabilidad a la pobreza rural se agrava por la susceptibilidad diferencial de los sistemas productivos al cambio climático y El Niño. Cultivos como el cacao, café, caucho, palma africana, ganadería y piscicultura presentan pérdidas máximas significativas y largos tiempos de recuperación. La convergencia de la tendencia de calentamiento a largo plazo, episodios ENSO intensos, sistemas productivos debilitados, ecosistemas degradados y márgenes económicos reducidos, como se proyecta para el Superniño 2026-2027, crea condiciones para desastres agrícolas sin precedentes.</p>
+                    <p><strong>Implicaciones para Técnicos:</strong> Los técnicos deben abordar la pobreza rural desde una perspectiva integral, reconociendo su interconexión con el cambio climático y la degradación ambiental. Es fundamental romper los ciclos de empobrecimiento-degradación mediante políticas que promuevan la inversión en resiliencia, la diversificación productiva, el acceso a seguros agropecuarios y la asistencia técnica. La anticipación y la acción comunitaria son clave para reducir las pérdidas y construir un futuro más sostenible para las familias rurales.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>Documento Maestro:</strong> Relaciones entre Cambio Climático, El Niño, Estrés Térmico, Pérdida de Cosechas y Aumento de la Pobreza Rural en Colombia</p>
+            <p><strong>Autor:</strong> Uldarico Ramírez Perdomo | <strong>Año:</strong> 2026</p>
+            <p>Aplicación web desarrollada para facilitar el acceso a información científica sobre cambio climático en zonas rurales de la Amazonia y Orinoquia colombiana.</p>
+        </div>
+    </div>
+
+    <script>
+        function seleccionarNivel(nivel) {
+            // Ocultar todos los niveles
+            document.getElementById('nivel-basico').classList.add('hidden');
+            document.getElementById('nivel-intermedio').classList.add('hidden');
+            document.getElementById('nivel-superior').classList.add('hidden');
+
+            // Remover clase active de todos los botones
+            document.querySelectorAll('.level-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Mostrar nivel seleccionado
+            document.getElementById('nivel-' + nivel).classList.remove('hidden');
+
+            // Agregar clase active al botón seleccionado
+            event.target.closest('.level-btn').classList.add('active');
+
+            // Cerrar todos los tópicos al cambiar de nivel
+            document.querySelectorAll('.topic-header').forEach(header => {
+                header.nextElementSibling.classList.remove('open');
+                header.querySelector('.topic-toggle').classList.remove('open');
+            });
+        }
+
+        function toggleTopic(header) {
+            const content = header.nextElementSibling;
+            const toggle = header.querySelector('.topic-toggle');
+
+            content.classList.toggle('open');
+            toggle.classList.toggle('open');
+        }
+
+        function descargarHTML() {
+            const html = document.documentElement.outerHTML;
+            const blob = new Blob([html], { type: 'text/html' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Cambio_Climatico_El_Nino_Estres_Termico.html';
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+            alert('✅ Archivo descargado correctamente');
+        }
+
+        function compartir() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Cambio Climático, El Niño y Estrés Térmico en Colombia',
+                    text: 'Guía educativa interactiva sobre cambio climático para la Amazonia y Orinoquia colombiana',
+                    url: window.location.href
+                }).catch(err => console.log('Error al compartir:', err));
+            } else {
+                const url = window.location.href;
+                const text = `Cambio Climático, El Niño y Estrés Térmico en Colombia - Guía educativa interactiva`;
+                const encodedUrl = encodeURIComponent(url);
+                const encodedText = encodeURIComponent(text);
+                
+                alert(`Comparte este enlace:\n\n${url}\n\nO copia el URL directamente`);
+            }
+        }
+
+        function imprimir() {
+            window.print();
+        }
+
+        // Inicializar con el nivel básico abierto
+        window.addEventListener('load', function() {
+            document.querySelector('.level-btn').classList.add('active');
+        });
+    </script>
+
+
+</body></html>
